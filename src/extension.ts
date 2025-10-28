@@ -2,6 +2,7 @@ import * as vscode from 'vscode';
 
 export function activate(context: vscode.ExtensionContext) {
     console.log('Text Formatter extension is now active!');
+    console.log('Text Formatter extension is now active!');
 
     // Helper function to get selected text or entire document
     function getTextToFormat(editor: vscode.TextEditor): { text: string; range: vscode.Range } {
@@ -74,7 +75,42 @@ export function activate(context: vscode.ExtensionContext) {
             text.split('\n').map(line => line.trim()).join('\n'),
         
         reverseText: (text: string) => 
-            text.split('').reverse().join('')
+            text.split('').reverse().join(''),
+        
+        formatObjectStructure: (text: string) => {
+            const indentSize = 4;
+            let result = '';
+            let indentLevel = 0;
+            
+            for (let i = 0; i < text.length; i++) {
+                const char = text[i];
+                
+                if (char === '{') {
+                    result += '{\n';
+                    indentLevel++;
+                    result += ' '.repeat(indentLevel * indentSize);
+                } else if (char === '}') {
+                    // Remover espacios al final de la línea anterior
+                    result = result.trimEnd();
+                    result += '\n';
+                    indentLevel--;
+                    result += ' '.repeat(indentLevel * indentSize) + '}';
+                } else if (char === ',') {
+                    result += ',\n';
+                    result += ' '.repeat(indentLevel * indentSize);
+                } else if (char === ' ' && (text[i-1] === ',' || text[i-1] === '{')) {
+                    // Ignorar espacios después de comas y llaves de apertura
+                    continue;
+                } else {
+                    result += char;
+                }
+            }
+            
+            // Limpiar líneas vacías múltiples
+            result = result.replace(/\n\s*\n/g, '\n');
+            
+            return result;
+        }
     };
 
     // Register all commands
@@ -104,11 +140,15 @@ export function activate(context: vscode.ExtensionContext) {
             applyTransformation(transformations.trimLines)),
         
         vscode.commands.registerCommand('textFormatter.reverseText', () => 
-            applyTransformation(transformations.reverseText))
+            applyTransformation(transformations.reverseText)),
+        
+        vscode.commands.registerCommand('textFormatter.formatObjectStructure', () =>
+            applyTransformation(transformations.formatObjectStructure))
     ];
 
     // Add all commands to context subscriptions
     context.subscriptions.push(...commands);
+    console.log(`Registered ${commands.length} commands successfully`);
 }
 
 export function deactivate() {}

@@ -1,0 +1,1 @@
+ClassName{prop1='value', prop2r=999, prop3={prop3.1='value'}}

@@ -4,7 +4,7 @@
   "description": "Format text in open files with various transformations",
   "version": "0.0.1",
   "engines": {
-    "vscode": "^1.105.0"
+    "vscode": "^1.104.0"
   },
   "categories": [
     "Formatters"
@@ -50,6 +50,10 @@
       {
         "command": "textFormatter.reverseText",
         "title": "Reverse Text"
+      },
+      {
+        "command": "textFormatter.formatObjectStructure",
+        "title": "Transform to Object Structure"
       }
     ],
     "keybindings": [
@@ -69,6 +73,48 @@
         "command": "textFormatter.titleCase",
         "key": "ctrl+shift+t",
         "mac": "cmd+shift+t",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "textFormatter.camelCase",
+        "key": "ctrl+shift+c",
+        "mac": "cmd+shift+c",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "textFormatter.snakeCase",
+        "key": "ctrl+shift+s",
+        "mac": "cmd+shift+s",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "textFormatter.kebabCase",
+        "key": "ctrl+shift+k",
+        "mac": "cmd+shift+k",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "textFormatter.removeExtraSpaces",
+        "key": "ctrl+shift+r",
+        "mac": "cmd+shift+r",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "textFormatter.trimLines",
+        "key": "ctrl+shift+m",
+        "mac": "cmd+shift+m",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "textFormatter.reverseText",
+        "key": "ctrl+shift+v",
+        "mac": "cmd+shift+v",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "textFormatter.formatObjectStructure",
+        "key": "ctrl+shift+o",
+        "mac": "cmd+shift+o",
         "when": "editorTextFocus"
       }
     ],
@@ -107,15 +153,19 @@
         },
         {
           "command": "textFormatter.removeExtraSpaces",
-          "group": "cleanup"
+          "group": "case"
         },
         {
           "command": "textFormatter.trimLines",
-          "group": "cleanup"
+          "group": "case"
         },
         {
           "command": "textFormatter.reverseText",
-          "group": "transform"
+          "group": "case"
+        },
+        {
+          "command": "textFormatter.formatObjectStructure",
+          "group": "case"
         }
       ]
     },
@@ -141,16 +191,16 @@
     "test": "vscode-test"
   },
   "devDependencies": {
-    "@types/vscode": "^1.105.0",
     "@types/mocha": "^10.0.10",
     "@types/node": "22.x",
+    "@types/vscode": "^1.105.0",
     "@typescript-eslint/eslint-plugin": "^8.45.0",
     "@typescript-eslint/parser": "^8.45.0",
-    "eslint": "^9.36.0",
-    "esbuild": "^0.25.10",
-    "npm-run-all": "^4.1.5",
-    "typescript": "^5.9.3",
     "@vscode/test-cli": "^0.0.11",
-    "@vscode/test-electron": "^2.5.2"
+    "@vscode/test-electron": "^2.5.2",
+    "esbuild": "^0.25.10",
+    "eslint": "^9.36.0",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^5.9.3"
   }
 }

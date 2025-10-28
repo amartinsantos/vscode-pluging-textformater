@@ -1,0 +1,10 @@
+el fichero abierto contiene texto en el siguiente formato:
+ClassName{prop1='value', prop2r=999, prop3={prop3.1='value'}}
+quiero meter un CRLF por cada uno de los grupos para que quede:
+ClassName{
+    prop1='value', 
+    prop2r=999, 
+    prop3={
+        prop3.1='value'
+    }
+}
