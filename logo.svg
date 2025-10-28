@@ -1,0 +1,56 @@
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <!-- Definiciones -->
+  <defs>
+    <!-- Gradiente verde turquesa para el fondo -->
+    <radialGradient id="turquoiseGradient" cx="50%" cy="30%" r="80%">
+      <stop offset="0%" style="stop-color:#40E0D0;stop-opacity:1" />
+      <stop offset="70%" style="stop-color:#20B2AA;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#008B8B;stop-opacity:1" />
+    </radialGradient>
+    
+    <!-- Gradiente para las elipses -->
+    <linearGradient id="ellipseGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:0.8" />
+      <stop offset="50%" style="stop-color:#F0FFFF;stop-opacity:0.6" />
+      <stop offset="100%" style="stop-color:#E0FFFF;stop-opacity:0.4" />
+    </linearGradient>
+    
+    <!-- Gradiente para el texto -->
+    <linearGradient id="textGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#87CEEB;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ADD8E6;stop-opacity:0.95" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Fondo circular verde turquesa -->
+  <circle cx="64" cy="64" r="60" fill="url(#turquoiseGradient)" stroke="#006666" stroke-width="2"/>
+  
+  <!-- Línea base horizontal -->
+  <line x1="20" y1="64" x2="108" y2="64" stroke="#FFFFFF" stroke-width="2" opacity="0.7"/>
+  
+  <!-- Elipses múltiples superpuestas -->
+  <!-- Elipse más grande (fondo) -->
+  <ellipse cx="64" cy="64" rx="45" ry="25" fill="url(#ellipseGradient)" opacity="0.3"/>
+  
+  <!-- Elipse mediana -->
+  <ellipse cx="64" cy="64" rx="35" ry="20" fill="url(#ellipseGradient)" opacity="0.5"/>
+  
+  <!-- Elipse pequeña (frente) -->
+  <ellipse cx="64" cy="64" rx="25" ry="15" fill="url(#ellipseGradient)" opacity="0.7"/>
+  
+  <!-- Elipse central muy pequeña para profundidad -->
+  <ellipse cx="64" cy="64" rx="15" ry="10" fill="url(#ellipseGradient)" opacity="0.9"/>
+  
+  <!-- Texto "ams-TF" -->
+  <text x="64" y="60" font-family="Arial, sans-serif" font-size="14" font-weight="bold" 
+        text-anchor="middle" fill="url(#textGradient)">ams</text>
+  <text x="64" y="75" font-family="Arial, sans-serif" font-size="12" font-weight="normal" 
+        text-anchor="middle" fill="url(#textGradient)">TF</text>
+  
+  <!-- Guión decorativo entre ams y TF -->
+  <line x1="54" y1="67" x2="74" y2="67" stroke="#87CEEB" stroke-width="1" opacity="0.9"/>
+  
+  <!-- Efectos de brillo en las elipses -->
+  <ellipse cx="58" cy="58" rx="8" ry="5" fill="#FFFFFF" opacity="0.4"/>
+  <ellipse cx="70" cy="70" rx="6" ry="3" fill="#FFFFFF" opacity="0.3"/>
+</svg>

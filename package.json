@@ -1,8 +1,9 @@
 {
-  "name": "text-formatter",
-  "displayName": "Text Formatter",
-  "description": "Format text in open files with various transformations",
+  "name": "amstextformatter",
+  "displayName": "amsTextFormatter",
+  "description": "amsTextFormatter - Format text in open files with various transformations",
   "version": "0.0.1",
+  "icon": "logo.png",
   "engines": {
     "vscode": "^1.104.0"
   },
@@ -17,43 +18,43 @@
     "commands": [
       {
         "command": "textFormatter.upperCase",
-        "title": "Transform to UPPERCASE"
+        "title": "amsTransform to UPPERCASE"
       },
       {
         "command": "textFormatter.lowerCase",
-        "title": "Transform to lowercase"
+        "title": "amsTransform to lowercase"
       },
       {
         "command": "textFormatter.titleCase",
-        "title": "Transform to Title Case"
+        "title": "amsTransform to Title Case"
       },
       {
         "command": "textFormatter.camelCase",
-        "title": "Transform to camelCase"
+        "title": "amsTransform to camelCase"
       },
       {
         "command": "textFormatter.snakeCase",
-        "title": "Transform to snake_case"
+        "title": "amsTransform to snake_case"
       },
       {
         "command": "textFormatter.kebabCase",
-        "title": "Transform to kebab-case"
+        "title": "amsTransform to kebab-case"
       },
       {
         "command": "textFormatter.removeExtraSpaces",
-        "title": "Remove Extra Spaces"
+        "title": "amsRemove Extra Spaces"
       },
       {
         "command": "textFormatter.trimLines",
-        "title": "Trim Lines"
+        "title": "amsTrim Lines"
       },
       {
         "command": "textFormatter.reverseText",
-        "title": "Reverse Text"
+        "title": "amsReverse Text"
       },
       {
         "command": "textFormatter.formatObjectStructure",
-        "title": "Transform to Object Structure"
+        "title": "amsTransform to Object Structure"
       }
     ],
     "keybindings": [
@@ -172,7 +173,7 @@
     "submenus": [
       {
         "id": "textFormatter.submenu",
-        "label": "Text Formatter"
+        "label": "amsTextFormatter"
       }
     ]
   },
@@ -193,7 +194,7 @@
   "devDependencies": {
     "@types/mocha": "^10.0.10",
     "@types/node": "22.x",
-    "@types/vscode": "^1.105.0",
+    "@types/vscode": "^1.104.0",
     "@typescript-eslint/eslint-plugin": "^8.45.0",
     "@typescript-eslint/parser": "^8.45.0",
     "@vscode/test-cli": "^0.0.11",
