@@ -1,0 +1,42 @@
+{
+  "simpleString": "test value",
+  "simpleNumber": 42,
+  "simpleBoolean": true,
+  "nested": {
+    "level1": {
+      "level2": {
+        "deepValue": "I'm deep!"
+      }
+    }
+  },
+  "array": [
+    "first",
+    "second",
+    "third"
+  ],
+  "arrayOfObjects": [
+    {
+      "id": 1,
+      "name": "Item 1"
+    },
+    {
+      "id": 2,
+      "name": "Item 2",
+      "details": {
+        "color": "red",
+        "size": "large"
+      }
+    }
+  ],
+  "mixedStructure": {
+    "users": [
+      {
+        "username": "john_doe",
+        "profile": {
+          "age": 30,
+          "hobbies": ["coding", "reading"]
+        }
+      }
+    ]
+  }
+}

@@ -41,6 +41,9 @@ async function main() {
 			/* add to the end of plugins array */
 			esbuildProblemMatcherPlugin,
 		],
+		// Ensure node_modules are bundled properly
+		mainFields: ['module', 'main'],
+		conditions: ['node'],
 	});
 	if (watch) {
 		await ctx.watch();

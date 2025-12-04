@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+    <user id="1">
+        <name>John Doe</name>
+        <age>30</age>
+        <email>john@example.com</email>
+        <address>
+            <street>123 Main St</street>
+            <city>New York</city>
+            <country>USA</country>
+            <coordinates>
+                <latitude>40.7128</latitude>
+                <longitude>-74.0060</longitude>
+            </coordinates>
+        </address>
+        <hobbies>
+            <hobby>reading</hobby>
+            <hobby>coding</hobby>
+            <hobby>gaming</hobby>
+        </hobbies>
+        <contacts>
+            <contact type="email">john@example.com</contact>
+            <contact type="phone">+1234567890</contact>
+            <social>
+                <platform name="twitter">@johndoe</platform>
+                <platform name="linkedin">johndoe</platform>
+                <platform name="github">
+                    <username>johndoe</username>
+                    <repos>
+                        <repo>project1</repo>
+                        <repo>project2</repo>
+                    </repos>
+                </platform>
+            </social>
+        </contacts>
+    </user>
+    <user id="2">
+        <name>Jane Smith</name>
+        <age>28</age>
+        <email>jane@example.com</email>
+    </user>
+</root>

@@ -1,4 +1,6 @@
 import * as vscode from 'vscode';
+import * as jsonc from 'jsonc-parser';
+import { XMLParser } from 'fast-xml-parser';
 
 export function activate(context: vscode.ExtensionContext) {
     console.log('Text Formatter extension is now active!');
@@ -143,12 +145,179 @@ export function activate(context: vscode.ExtensionContext) {
             applyTransformation(transformations.reverseText)),
         
         vscode.commands.registerCommand('textFormatter.formatObjectStructure', () =>
-            applyTransformation(transformations.formatObjectStructure))
+            applyTransformation(transformations.formatObjectStructure)),
+        
+        vscode.commands.registerCommand('textFormatter.getJsonPath', () => {
+            const editor = vscode.window.activeTextEditor;
+            if (!editor) {
+                vscode.window.showErrorMessage('No active text editor found');
+                return;
+            }
+
+            const selection = editor.selection;
+            const document = editor.document;
+            const text = document.getText();
+            const offset = document.offsetAt(selection.start);
+
+            const path = getJsonPathForPosition(text, offset);
+            if (path) {
+                vscode.window.showInformationMessage(`JSON Path: ${path}`);
+            } else {
+                vscode.window.showInformationMessage('Could not determine JSON path');
+            }
+        }),
+        
+        vscode.commands.registerCommand('textFormatter.getXmlPath', () => {
+            const editor = vscode.window.activeTextEditor;
+            if (!editor) {
+                vscode.window.showErrorMessage('No active text editor found');
+                return;
+            }
+
+            const selection = editor.selection;
+            const document = editor.document;
+            const text = document.getText();
+            const offset = document.offsetAt(selection.start);
+
+            const path = getXmlPathForPosition(text, offset);
+            if (path) {
+                vscode.window.showInformationMessage(`XML Path: ${path}`);
+            } else {
+                vscode.window.showInformationMessage('Could not determine XML path');
+            }
+        })
     ];
 
     // Add all commands to context subscriptions
     context.subscriptions.push(...commands);
     console.log(`Registered ${commands.length} commands successfully`);
+}
+
+export function getJsonPathForPosition(text: string, offset: number): string | undefined {
+    const root = jsonc.parseTree(text);
+    
+    if (!root) {
+        return undefined;
+    }
+
+    const node = jsonc.findNodeAtOffset(root, offset);
+    if (node) {
+        const path = jsonc.getNodePath(node);
+        let jsonPath = '';
+        if (path.length > 0) {
+            jsonPath = path[0].toString();
+            for (let i = 1; i < path.length; i++) {
+                const segment = path[i];
+                if (typeof segment === 'number') {
+                    jsonPath += `[${segment}]`;
+                } else {
+                    jsonPath += `.${segment}`;
+                }
+            }
+        }
+        
+        return jsonPath;
+    }
+    return undefined;
+}
+
+export function getXmlPathForPosition(text: string, offset: number): string | undefined {
+    try {
+        // Find the line and column for the offset
+        const lines = text.substring(0, offset).split('\n');
+        const line = lines.length;
+        const column = lines[lines.length - 1].length;
+
+        // Parse XML to build a tree structure
+        const parser = new XMLParser({
+            ignoreAttributes: false,
+            attributeNamePrefix: '@',
+            preserveOrder: true,
+            parseTagValue: false,
+            trimValues: false,
+            processEntities: false
+        });
+
+        // Find the element at the cursor position by analyzing the text
+        const textBeforeCursor = text.substring(0, offset);
+        const textAfterCursor = text.substring(offset);
+
+        // Find the closest opening tag before cursor
+        const openTagMatches = [...textBeforeCursor.matchAll(/<(\w+)[^>]*>/g)];
+        const closeTagMatches = [...textBeforeCursor.matchAll(/<\/(\w+)>/g)];
+
+        // Build a stack of open tags
+        const tagStack: string[] = [];
+        const allMatches: Array<{type: 'open' | 'close', tag: string, index: number}> = [];
+
+        openTagMatches.forEach(match => {
+            if (match.index !== undefined) {
+                allMatches.push({type: 'open', tag: match[1], index: match.index});
+            }
+        });
+
+        closeTagMatches.forEach(match => {
+            if (match.index !== undefined) {
+                allMatches.push({type: 'close', tag: match[1], index: match.index});
+            }
+        });
+
+        // Sort by position
+        allMatches.sort((a, b) => a.index - b.index);
+
+        // Process matches to build tag stack
+        for (const match of allMatches) {
+            if (match.type === 'open') {
+                tagStack.push(match.tag);
+            } else if (match.type === 'close') {
+                // Remove the last matching open tag
+                for (let i = tagStack.length - 1; i >= 0; i--) {
+                    if (tagStack[i] === match.tag) {
+                        tagStack.splice(i, 1);
+                        break;
+                    }
+                }
+            }
+        }
+
+        if (tagStack.length === 0) {
+            return undefined;
+        }
+
+        // Build XPath from tag stack
+        let xpath = '';
+        for (const tag of tagStack) {
+            xpath += '/' + tag;
+        }
+
+        // Count siblings with same tag name to add index
+        const currentTag = tagStack[tagStack.length - 1];
+        const parentPath = tagStack.slice(0, -1).join('/');
+        
+        // Simple sibling counting (can be improved for accuracy)
+        const parentText = textBeforeCursor;
+        const siblingRegex = new RegExp(`<${currentTag}[^>]*>`, 'g');
+        const siblings = [...parentText.matchAll(siblingRegex)];
+        
+        // Find unclosed siblings before cursor
+        let siblingCount = 0;
+        const closeRegex = new RegExp(`</${currentTag}>`, 'g');
+        const closes = [...parentText.matchAll(closeRegex)];
+        
+        if (siblings.length > 1 && siblings.length !== closes.length + 1) {
+            siblingCount = siblings.length - closes.length - 1;
+        }
+
+        // Add index if there are multiple siblings
+        if (siblingCount > 0) {
+            xpath += `[${siblingCount + 1}]`;
+        }
+
+        return xpath || undefined;
+    } catch (error) {
+        console.error('Error parsing XML:', error);
+        return undefined;
+    }
 }
 
 export function deactivate() {}
