@@ -2,7 +2,7 @@
   "name": "amstextformatter",
   "displayName": "amsTextFormatter",
   "description": "amsTextFormatter - Format text in open files with various transformations",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "publisher": "amartinsantos",
   "icon": "logo.png",
   "engines": {
@@ -64,6 +64,18 @@
       {
         "command": "textFormatter.getXmlPath",
         "title": "amsGet XML Path"
+      },
+      {
+        "command": "textFormatter.cleanDocument",
+        "title": "amsClean Document (Unescape)"
+      },
+      {
+        "command": "textFormatter.convertToWindowsLineEndings",
+        "title": "amsConvert to Windows Line Endings (CRLF)"
+      },
+      {
+        "command": "textFormatter.convertToUnixLineEndings",
+        "title": "amsConvert to Unix Line Endings (LF)"
       }
     ],
     "keybindings": [
@@ -138,6 +150,24 @@
         "key": "ctrl+shift+x",
         "mac": "cmd+shift+x",
         "when": "editorTextFocus"
+      },
+      {
+        "command": "textFormatter.cleanDocument",
+        "key": "ctrl+shift+w",
+        "mac": "cmd+shift+w",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "textFormatter.convertToWindowsLineEndings",
+        "key": "ctrl+shift+alt+w",
+        "mac": "cmd+shift+alt+w",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "textFormatter.convertToUnixLineEndings",
+        "key": "ctrl+shift+alt+u",
+        "mac": "cmd+shift+alt+u",
+        "when": "editorTextFocus"
       }
     ],
     "menus": {
@@ -196,6 +226,18 @@
         {
           "command": "textFormatter.getXmlPath",
           "group": "case"
+        },
+        {
+          "command": "textFormatter.cleanDocument",
+          "group": "case"
+        },
+        {
+          "command": "textFormatter.convertToWindowsLineEndings",
+          "group": "lineendings"
+        },
+        {
+          "command": "textFormatter.convertToUnixLineEndings",
+          "group": "lineendings"
         }
       ]
     },

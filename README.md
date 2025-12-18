@@ -4,7 +4,7 @@
 
 Transform text, format structures, and extract JSON/XML paths instantly with intuitive keyboard shortcuts.
 
-**Version:** 0.0.3  
+**Version:** 0.0.4  
 **Publisher:** amartinsantos  
 **Category:** Formatters
 
@@ -15,7 +15,13 @@ Transform text, format structures, and extract JSON/XML paths instantly with int
 ### 📝 Text Transformations (10)
 Transform selected text or entire documents with a single keystroke.
 
-### 🗺️ Path Extraction (2)
+### 🧹 Text Cleaning (1)
+Convert Unicode escape sequences to readable characters.
+
+### � Line Endings Conversion (2)
+Convert between Windows (CRLF) and Unix (LF) line endings.
+
+### �🗺️ Path Extraction (2)
 Get JSON paths and XML XPaths from cursor position instantly.
 
 ---
@@ -34,8 +40,11 @@ Get JSON paths and XML XPaths from cursor position instantly.
 | 8 | **Trim Lines** | `Cmd+Shift+M` | `Ctrl+Shift+M` |
 | 9 | **Reverse Text** | `Cmd+Shift+V` | `Ctrl+Shift+V` |
 | 10 | **Format Object Structure** | `Cmd+Shift+O` | `Ctrl+Shift+O` |
-| 11 | **Get JSON Path** 🔥 | `Cmd+Shift+J` | `Ctrl+Shift+J` |
-| 12 | **Get XML Path** 🔥 | `Cmd+Shift+X` | `Ctrl+Shift+X` |
+| 11 | **Clean XML** 🧹 | `Cmd+Shift+W` | `Ctrl+Shift+W` |
+| 12 | **Convert to Windows Line Endings** 🔄 | `Cmd+Shift+Alt+W` | `Ctrl+Shift+Alt+W` |
+| 13 | **Convert to Unix Line Endings** 🔄 | `Cmd+Shift+Alt+U` | `Ctrl+Shift+Alt+U` |
+| 14 | **Get JSON Path** 🔥 | `Cmd+Shift+J` | `Ctrl+Shift+J` |
+| 15 | **Get XML Path** 🔥 | `Cmd+Shift+X` | `Ctrl+Shift+X` |
 
 ---
 
@@ -169,6 +178,130 @@ Cursor on `New York` → Shows: `/root/user/address/city`
 
 ---
 
+### 🧹 Text Cleaning
+
+#### 11. Clean XML (Unicode to ASCII)
+Converts Unicode escape sequences (`\u####`) to their corresponding ASCII/Unicode characters.
+
+**How to use:**
+1. Open a file with Unicode escapes (e.g., XML with `\u003c`)
+2. Select text with escapes (or place cursor for entire document)
+3. Press `Cmd+Shift+W` (Mac) or `Ctrl+Shift+W` (Win/Linux)
+4. All `\u####` codes are converted to readable characters
+
+**Example:**
+```xml
+Before:
+\u003c?xml version\u003d\u00271.0\u0027?\u003e
+\u003croot\u003e
+  \u003cname\u003eJohn\u003c/name\u003e
+\u003c/root\u003e
+
+After:
+<?xml version='1.0'?>
+<root>
+  <name>John</name>
+</root>
+```
+
+**Common Conversions:**
+- `\u003c` → `<` (less than)
+- `\u003e` → `>` (greater than)
+- `\u003d` → `=` (equals)
+- `\u0027` → `'` (single quote)
+- `\u0022` → `"` (double quote)
+- `\u000a` → `\n` (newline)
+- `\n` → newline (LF)
+- `\r\n` → CRLF (Windows)
+- `\r` → carriage return (CR)
+
+**Features:**
+- ✅ Converts all standard Unicode escapes (`\u####`)
+- ✅ Converts escape sequences for newlines (`\n`, `\r\n`, `\r`)
+- ✅ Supports both uppercase and lowercase hex (`\u003C` or `\u003c`)
+- ✅ Works with selected text or entire document
+- ✅ Preserves all other text unchanged
+- ✅ Perfect for cleaning escaped XML/JSON files
+
+---
+
+### 🔄 Line Endings Conversion
+
+#### 12. Convert to Windows Line Endings (CRLF)
+Converts all line endings to Windows format (Carriage Return + Line Feed).
+
+**How to use:**
+1. Open any file with mixed or Unix line endings
+2. Select text (or place cursor for entire document)
+3. Press `Cmd+Shift+Alt+W` (Mac) or `Ctrl+Shift+Alt+W` (Win/Linux)
+4. All line endings are converted to CRLF (0D0A)
+
+**Conversions:**
+- `LF` (0A) → `CRLF` (0D0A)
+- `CR` (0D) → `CRLF` (0D0A)
+- `CRLF` (0D0A) → `CRLF` (0D0A) (unchanged)
+
+**Example:**
+```
+Before (Unix):
+Line 1\n
+Line 2\n
+Line 3
+
+After (Windows):
+Line 1\r\n
+Line 2\r\n
+Line 3
+```
+
+**Use cases:**
+- ✅ Prepare files for Windows environments
+- ✅ Normalize line endings from multiple sources
+- ✅ Fix files with mixed line endings
+- ✅ Compatible with Windows text editors and tools
+
+#### 13. Convert to Unix Line Endings (LF)
+Converts all line endings to Unix/Linux/Mac format (Line Feed only).
+
+**How to use:**
+1. Open any file with mixed or Windows line endings
+2. Select text (or place cursor for entire document)
+3. Press `Cmd+Shift+Alt+U` (Mac) or `Ctrl+Shift+Alt+U` (Win/Linux)
+4. All line endings are converted to LF (0A)
+
+**Conversions:**
+- `CRLF` (0D0A) → `LF` (0A)
+- `CR` (0D) → `LF` (0A)
+- `LF` (0A) → `LF` (0A) (unchanged)
+
+**Example:**
+```
+Before (Windows):
+Line 1\r\n
+Line 2\r\n
+Line 3
+
+After (Unix):
+Line 1\n
+Line 2\n
+Line 3
+```
+
+**Use cases:**
+- ✅ Prepare files for Unix/Linux environments
+- ✅ Fix files with Windows line endings
+- ✅ Normalize line endings for version control
+- ✅ Compatible with Unix tools and scripts
+
+**Features:**
+- ✅ Handles all line ending types (LF, CRLF, CR)
+- ✅ Normalizes mixed line endings in one go
+- ✅ Works with selected text or entire document
+- ✅ Preserves text content and whitespace
+- ✅ Perfect for cross-platform development
+
+---
+
 ## 🎯 How to Use
 
 ### Method 1: Keyboard Shortcuts (Fastest)
@@ -200,6 +333,9 @@ Easy to remember shortcuts based on function:
 - **C**amelCase → `Cmd+Shift+C`
 - **S**nake_case → `Cmd+Shift+S`
 - **K**ebab-case → `Cmd+Shift+K`
+- **W**ash/Clean XML → `Cmd+Shift+W`
+- **W**indows Line Endings → `Cmd+Shift+Alt+W`
+- **U**nix Line Endings → `Cmd+Shift+Alt+U`
 - **J**SON Path → `Cmd+Shift+J`
 - **X**ML Path → `Cmd+Shift+X`
 
@@ -313,7 +449,19 @@ None at the moment. Please report any issues you encounter!
 
 ## 🗓️ Release Notes
 
-### 0.0.3 (December 4, 2025) - Latest
+### 0.0.4 (December 18, 2025) - Latest
+- ✨ **NEW:** Clean XML feature - Convert Unicode escapes and newlines with `Cmd+Shift+W`
+- ✅ Converts `\u####` to ASCII characters
+- ✅ Converts `\n`, `\r\n`, `\r` to actual newlines
+- ✅ Added 18 comprehensive unit tests
+- ✨ **NEW:** Line Endings Conversion - Convert between Windows and Unix formats
+- 🔄 Convert to Windows (CRLF) with `Cmd+Shift+Alt+W`
+- 🔄 Convert to Unix (LF) with `Cmd+Shift+Alt+U`
+- ✅ Added 27 unit tests for line endings
+- 🧹 Perfect for cleaning escaped files and cross-platform development
+- 📚 Updated documentation with new features
+
+### 0.0.3 (December 4, 2025)
 - ✨ **NEW:** XML Path feature - Get XPath with `Cmd+Shift+X`
 - ✅ Added 7 unit tests for XML Path
 - 📦 Added `fast-xml-parser` dependency

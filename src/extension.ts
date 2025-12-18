@@ -112,6 +112,42 @@ export function activate(context: vscode.ExtensionContext) {
             result = result.replace(/\n\s*\n/g, '\n');
             
             return result;
+        },
+        
+        cleanDocument: (text: string) => {
+            // Convert Unicode escape sequences (\u####) to their corresponding characters
+            let result = text.replace(/\\u([0-9a-fA-F]{4})/g, (match, hex) => {
+                return String.fromCharCode(parseInt(hex, 16));
+            });
+            
+            // Convert escape sequences for newlines and carriage returns
+            result = result.replace(/\\r\\n/g, '\r\n'); // CRLF (Windows)
+            result = result.replace(/\\n/g, '\n');       // LF (Unix/Mac)
+            result = result.replace(/\\r/g, '\r');       // CR (old Mac)
+            
+            // Convert escaped quotes
+            result = result.replace(/\\"/g, '"');        // \" -> "
+            
+            return result;
+        },
+        
+        convertToWindowsLineEndings: (text: string) => {
+            // Convert all line endings to Windows format (CRLF - 0D0A)
+            // 1. First normalize all to LF to avoid double conversion
+            let result = text.replace(/\r\n/g, '\n'); // CRLF -> LF
+            result = result.replace(/\r/g, '\n');     // CR -> LF
+            // 2. Then convert all LF to CRLF
+            result = result.replace(/\n/g, '\r\n');   // LF -> CRLF
+            return result;
+        },
+        
+        convertToUnixLineEndings: (text: string) => {
+            // Convert all line endings to Unix format (LF - 0A)
+            // 1. First convert CRLF to LF
+            let result = text.replace(/\r\n/g, '\n'); // CRLF -> LF
+            // 2. Then convert remaining CR to LF
+            result = result.replace(/\r/g, '\n');     // CR -> LF
+            return result;
         }
     };
 
@@ -146,6 +182,15 @@ export function activate(context: vscode.ExtensionContext) {
         
         vscode.commands.registerCommand('textFormatter.formatObjectStructure', () =>
             applyTransformation(transformations.formatObjectStructure)),
+        
+        vscode.commands.registerCommand('textFormatter.cleanDocument', () =>
+            applyTransformation(transformations.cleanDocument)),
+        
+        vscode.commands.registerCommand('textFormatter.convertToWindowsLineEndings', () =>
+            applyTransformation(transformations.convertToWindowsLineEndings)),
+        
+        vscode.commands.registerCommand('textFormatter.convertToUnixLineEndings', () =>
+            applyTransformation(transformations.convertToUnixLineEndings)),
         
         vscode.commands.registerCommand('textFormatter.getJsonPath', () => {
             const editor = vscode.window.activeTextEditor;

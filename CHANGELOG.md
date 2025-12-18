@@ -4,6 +4,36 @@ All notable changes to the "amsTextFormatter" extension will be documented in th
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## [0.0.4] - 2025-12-18
+
+### Added
+- **Clean XML Feature**: New command to convert Unicode escape sequences and newline characters
+  - Command: `amsClean XML (Unicode to ASCII)`
+  - Keyboard shortcut: `Cmd+Shift+W` (Mac) / `Ctrl+Shift+W` (Windows/Linux)
+  - Converts Unicode escapes like `\u003c` to `<`, `\u003d` to `=`, `\u0027` to `'`, etc.
+  - Converts escape sequences: `\n` → LF, `\r\n` → CRLF, `\r` → CR
+  - Works with both uppercase and lowercase hexadecimal digits
+  - Useful for cleaning XML/JSON files with escaped characters
+  - Available in context menu under amsTextFormatter submenu
+  - Includes 18 comprehensive unit tests
+  - Supports both selected text and entire document
+
+- **Line Endings Conversion Features**: New commands to convert between Windows and Unix line endings
+  - **Convert to Windows Line Endings (CRLF)**: `Cmd+Shift+Alt+W` (Mac) / `Ctrl+Shift+Alt+W` (Windows/Linux)
+    - Converts all line endings to Windows format (CRLF - 0D0A)
+    - LF (0A) → CRLF (0D0A)
+    - CR (0D) → CRLF (0D0A)
+    - CRLF (0D0A) → CRLF (0D0A)
+  - **Convert to Unix Line Endings (LF)**: `Cmd+Shift+Alt+U` (Mac) / `Ctrl+Shift+Alt+U` (Windows/Linux)
+    - Converts all line endings to Unix format (LF - 0A)
+    - CRLF (0D0A) → LF (0A)
+    - CR (0D) → LF (0A)
+    - LF (0A) → LF (0A)
+  - Handles all line ending types and mixed line endings
+  - Perfect for cross-platform development
+  - Includes 27 comprehensive unit tests
+  - Available in context menu under new "lineendings" group
+
 ## [0.0.3] - 2025-12-04
 
 ### Added
