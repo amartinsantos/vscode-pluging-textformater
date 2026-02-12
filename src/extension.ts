@@ -1,6 +1,8 @@
 import * as vscode from 'vscode';
 import * as jsonc from 'jsonc-parser';
 import { XMLParser } from 'fast-xml-parser';
+import * as path from 'path';
+import * as fs from 'fs';
 
 export function activate(context: vscode.ExtensionContext) {
     console.log('Text Formatter extension is now active!');
@@ -229,6 +231,73 @@ export function activate(context: vscode.ExtensionContext) {
                 vscode.window.showInformationMessage(`XML Path: ${path}`);
             } else {
                 vscode.window.showInformationMessage('Could not determine XML path');
+            }
+        }),
+        
+        vscode.commands.registerCommand('textformatter.generateFilesFromDelimiter', async () => {
+            const editor = vscode.window.activeTextEditor;
+            if (!editor) {
+                vscode.window.showErrorMessage('No active editor found');
+                return;
+            }
+
+            const selection = editor.selection;
+            const delimiter = editor.document.getText(selection);
+
+            if (!delimiter) {
+                vscode.window.showErrorMessage('Please select text to use as delimiter');
+                return;
+            }
+
+            const fullText = editor.document.getText();
+            const filePath = editor.document.uri.fsPath;
+            const dirPath = path.dirname(filePath);
+
+            // Split the text using the delimiter
+            const parts = fullText.split(delimiter);
+
+            // Check if file starts with delimiter
+            const startsWithDelimiter = parts[0].trim() === '';
+            const validParts = startsWithDelimiter ? parts.slice(1) : parts;
+
+            if (validParts.length <= 1) {
+                vscode.window.showWarningMessage('No splits found with the selected delimiter');
+                return;
+            }
+
+            try {
+                // Create files for each part
+                for (let i = 0; i < validParts.length; i++) {
+                    let partContent = validParts[i];
+                    
+                    // Add delimiter at the beginning of all files if original started with delimiter
+                    // Otherwise, skip delimiter for the first file only
+                    if (startsWithDelimiter || i > 0) {
+                        partContent = delimiter + partContent;
+                    }
+                    
+                    // Remove last line if it's empty (only whitespace or nothing)
+                    const lines = partContent.split(/\r?\n/);
+                    if (lines.length > 0 && lines[lines.length - 1].trim() === '') {
+                        lines.pop();
+                        // Preserve original line endings
+                        const hasCarriageReturn = partContent.includes('\r\n');
+                        partContent = lines.join(hasCarriageReturn ? '\r\n' : '\n');
+                    }
+                    
+                    // Generate filename with minimum 6 characters, padded with zeros
+                    const fileNumber = (i + 1).toString().padStart(6, '0');
+                    const newFilePath = path.join(dirPath, `${fileNumber}.txt`);
+                    fs.writeFileSync(newFilePath, partContent, 'utf8');
+                }
+
+                vscode.window.showInformationMessage(
+                    `Generated ${validParts.length} files in ${dirPath}`
+                );
+            } catch (error) {
+                vscode.window.showErrorMessage(
+                    `Error generating files: ${error instanceof Error ? error.message : 'Unknown error'}`
+                );
             }
         })
     ];

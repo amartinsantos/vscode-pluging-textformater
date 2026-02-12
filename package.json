@@ -2,7 +2,7 @@
   "name": "amstextformatter",
   "displayName": "amsTextFormatter",
   "description": "amsTextFormatter - Format text in open files with various transformations",
-  "version": "0.0.4",
+  "version": "1.0.3",
   "publisher": "amartinsantos",
   "icon": "logo.png",
   "engines": {
@@ -76,6 +76,10 @@
       {
         "command": "textFormatter.convertToUnixLineEndings",
         "title": "amsConvert to Unix Line Endings (LF)"
+      },
+      {
+        "command": "textformatter.generateFilesFromDelimiter",
+        "title": "amsGenerate Files From Delimiter"
       }
     ],
     "keybindings": [
