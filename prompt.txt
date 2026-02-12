@@ -1,10 +1,18 @@
-el fichero abierto contiene texto en el siguiente formato:
-ClassName{prop1='value', prop2r=999, prop3={prop3.1='value'}}
-quiero meter un CRLF por cada uno de los grupos para que quede:
-ClassName{
-    prop1='value', 
-    prop2r=999, 
-    prop3={
-        prop3.1='value'
-    }
-}
+quiero una nueva opción 
+llamada: amsToMdTable
+
+que formatear el texto seleccionado de tal manera que lo formatee como una tabla en markdown
+
+la primera linea será la cabecera
+las demás el body
+los campos son los delimitados con el caracter tabulador 	
+
+
+Ejemplo entrada:
+EntidadSAN	PaisEntidadEmisora	Cuenta	Divisa	FechaContable	GrupoEmpresarial	Corporate	EstadoReporteLocal
+SAN	BR	0157130042322	BRL	10/02/2026	FORTIVE	INDUSTRIAL SCIENTIFIC CORPORATION DO BRASIL EQUIPAMENTOS DE TESTE LTDA	Recibido KO
+
+Ejemplo de salida:
+| EntidadSAN | PaisEntidadEmisora | Cuenta | Divisa | FechaContable | GrupoEmpresarial | Corporate | EstadoReporteLocal |
+|-|-|-|-|-|-|-|-|
+| SAN | BR | 0157130042322 | BRL | 10/02/2026 | FORTIVE | INDUSTRIAL SCIENTIFIC CORPORATION DO BRASIL EQUIPAMENTOS DE TESTE LTDA | Recibido KO |

@@ -150,6 +150,50 @@ export function activate(context: vscode.ExtensionContext) {
             // 2. Then convert remaining CR to LF
             result = result.replace(/\r/g, '\n');     // CR -> LF
             return result;
+        },
+        
+        amsToMdTable: (text: string) => {
+            const lines = text.trim().split(/\r?\n/).filter(line => line.trim() !== '');
+            
+            if (lines.length === 0) {
+                return text;
+            }
+            
+            // Process each line: split by tab and trim spaces
+            const rows = lines.map(line => 
+                line.split('\t').map(cell => cell.trim())
+            );
+            
+            if (rows.length === 0) {
+                return text;
+            }
+            
+            // Get the number of columns from the first row (header)
+            const columnCount = rows[0].length;
+            
+            // Build the header row
+            const headerRow = '| ' + rows[0].join(' | ') + ' |';
+            
+            // Build the separator row
+            const separatorRow = '|' + '-|'.repeat(columnCount);
+            
+            // Build the body rows
+            const bodyRows = rows.slice(1).map(row => {
+                // Ensure all rows have the same number of columns
+                const paddedRow = [...row];
+                while (paddedRow.length < columnCount) {
+                    paddedRow.push('');
+                }
+                return '| ' + paddedRow.slice(0, columnCount).join(' | ') + ' |';
+            });
+            
+            // Combine all parts
+            return [headerRow, separatorRow, ...bodyRows].join('\n');
+        },
+        
+        toMarkdownCode: (text: string) => {
+            // Wrap text in markdown code block
+            return '```\n' + text + '\n```';
         }
     };
 
@@ -194,6 +238,12 @@ export function activate(context: vscode.ExtensionContext) {
         vscode.commands.registerCommand('textFormatter.convertToUnixLineEndings', () =>
             applyTransformation(transformations.convertToUnixLineEndings)),
         
+        vscode.commands.registerCommand('textFormatter.amsToMdTable', () =>
+            applyTransformation(transformations.amsToMdTable)),
+        
+        vscode.commands.registerCommand('textFormatter.toMarkdownCode', () =>
+            applyTransformation(transformations.toMarkdownCode)),
+
         vscode.commands.registerCommand('textFormatter.getJsonPath', () => {
             const editor = vscode.window.activeTextEditor;
             if (!editor) {

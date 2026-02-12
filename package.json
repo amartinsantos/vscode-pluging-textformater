@@ -2,7 +2,7 @@
   "name": "amstextformatter",
   "displayName": "amsTextFormatter",
   "description": "amsTextFormatter - Format text in open files with various transformations",
-  "version": "1.0.3",
+  "version": "1.1.2",
   "publisher": "amartinsantos",
   "icon": "logo.png",
   "engines": {
@@ -19,67 +19,75 @@
     "commands": [
       {
         "command": "textFormatter.upperCase",
-        "title": "amsTransform to UPPERCASE"
+        "title": "ams Transform to UPPERCASE"
       },
       {
         "command": "textFormatter.lowerCase",
-        "title": "amsTransform to lowercase"
+        "title": "ams Transform to lowercase"
       },
       {
         "command": "textFormatter.titleCase",
-        "title": "amsTransform to Title Case"
+        "title": "ams Transform to Title Case"
       },
       {
         "command": "textFormatter.camelCase",
-        "title": "amsTransform to camelCase"
+        "title": "ams Transform to camelCase"
       },
       {
         "command": "textFormatter.snakeCase",
-        "title": "amsTransform to snake_case"
+        "title": "ams Transform to snake_case"
       },
       {
         "command": "textFormatter.kebabCase",
-        "title": "amsTransform to kebab-case"
+        "title": "ams Transform to kebab-case"
       },
       {
         "command": "textFormatter.removeExtraSpaces",
-        "title": "amsRemove Extra Spaces"
+        "title": "ams Remove Extra Spaces"
       },
       {
         "command": "textFormatter.trimLines",
-        "title": "amsTrim Lines"
+        "title": "ams Trim Lines"
       },
       {
         "command": "textFormatter.reverseText",
-        "title": "amsReverse Text"
+        "title": "ams Reverse Text"
       },
       {
         "command": "textFormatter.formatObjectStructure",
-        "title": "amsTransform to Object Structure"
+        "title": "ams Transform to Object Structure"
       },
       {
         "command": "textFormatter.getJsonPath",
-        "title": "amsGet JSON Path"
+        "title": "ams Get JSON Path"
       },
       {
         "command": "textFormatter.getXmlPath",
-        "title": "amsGet XML Path"
+        "title": "ams Get XML Path"
       },
       {
         "command": "textFormatter.cleanDocument",
-        "title": "amsClean Document (Unescape)"
+        "title": "ams Clean Document (Unescape)"
       },
       {
         "command": "textFormatter.convertToWindowsLineEndings",
-        "title": "amsConvert to Windows Line Endings (CRLF)"
+        "title": "ams Convert to Windows Line Endings (CRLF)"
       },
       {
         "command": "textFormatter.convertToUnixLineEndings",
-        "title": "amsConvert to Unix Line Endings (LF)"
+        "title": "ams Convert to Unix Line Endings (LF)"
       },
       {
         "command": "textformatter.generateFilesFromDelimiter",
-        "title": "amsGenerate Files From Delimiter"
+        "title": "ams Generate Files From Delimiter"
+      },
+      {
+        "command": "textFormatter.amsToMdTable",
+        "title": "ams Convert to Markdown Table"
+      },
+      {
+        "command": "textFormatter.toMarkdownCode",
+        "title": "ams Convert to Markdown Code"
       }
     ],
     "keybindings": [
@@ -233,6 +241,18 @@
         },
         {
           "command": "textFormatter.cleanDocument",
+          "group": "case"
+        },
+        {
+          "command": "textFormatter.generateFilesFromDelimiter",
+          "group": "case"
+        },
+        {
+          "command": "textFormatter.amsToMdTable",
+          "group": "case"
+        },
+        {
+          "command": "textFormatter.toMarkdownCode",
           "group": "case"
         },
         {
